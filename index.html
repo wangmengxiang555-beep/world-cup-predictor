@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>紫球 · 世界杯数据分析</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand"><i>紫</i><span>紫球<strong>数据分析</strong></span></a>
+    <nav><a class="active">比赛分析</a><a href="#markets">多玩法</a><a href="#slip">6串一计算器</a></nav>
+    <span class="mode">2026 世界杯模式</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div><span class="tag">WORLD CUP ANALYTICS</span><h1>把复杂的数据，<em>变成清晰的选择。</em></h1><p>选择日期与比赛，查看胜平负、总进球、比分和半全场模型分析。</p></div>
+      <div class="hero-stat"><small>当前分析范围</small><strong>68</strong><span>场未来比赛</span></div>
+      <div class="hero-stat"><small>支持玩法</small><strong>4</strong><span>种混合玩法</span></div>
+    </section>
+
+    <section class="filter card">
+      <label>比赛日期<input id="datePicker" type="date" min="2026-06-13" max="2026-06-27" value="2026-06-13"></label>
+      <div class="quick-dates" id="quickDates"></div>
+      <div class="note">内置赛程与赔率用于功能演示。正式分析前，请核对官方赛程并填入你看到的最新赔率。</div>
+    </section>
+
+    <div class="workspace">
+      <div class="content">
+        <section>
+          <div class="section-head"><div><b>01</b><h2 id="matchListTitle">选择比赛</h2></div><span id="matchCount"></span></div>
+          <div class="match-grid" id="matchList"></div>
+        </section>
+
+        <section>
+          <div class="section-head"><div><b>02</b><h2>比赛概览</h2></div><span>模型模拟 · 非赛果保证</span></div>
+          <div class="overview card">
+            <div class="overview-meta"><span id="groupTag"></span><span id="venue"></span></div>
+            <div class="versus">
+              <div class="team"><i id="homeFlag"></i><h3 id="homeName"></h3><span id="homeRank"></span></div>
+              <div class="vs"><b>VS</b><span id="matchDate"></span></div>
+              <div class="team"><i id="awayFlag"></i><h3 id="awayName"></h3><span id="awayRank"></span></div>
+            </div>
+            <div class="strength"><div><span id="homeStrength"></span><b>综合实力</b><span id="awayStrength"></span></div><i><b id="homeStrengthBar"></b><b id="awayStrengthBar"></b></i></div>
+            <div class="headline-picks" id="headlinePicks"></div>
+          </div>
+        </section>
+
+        <section id="markets">
+          <div class="section-head"><div><b>03</b><h2>多玩法分析</h2></div><span>点击任意选项加入组合单</span></div>
+          <div class="market-tabs" id="marketTabs">
+            <button class="active" data-market="spf">胜平负</button><button data-market="goals">总进球</button><button data-market="score">比分</button><button data-market="half">半全场</button>
+          </div>
+          <div class="market-card card">
+            <div class="market-summary"><div><span id="marketTitle"></span><h3 id="marketBest"></h3><p id="marketExplain"></p></div><div class="confidence-ring"><strong id="marketConfidence"></strong><span>模型信心</span></div></div>
+            <div class="options-grid" id="marketOptions"></div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head"><div><b>04</b><h2>赔率与参数调整</h2></div><span>修改后全部玩法同步重算</span></div>
+          <div class="settings card">
+            <div class="settings-grid">
+              <label>主胜欧赔<input id="homeOdds" type="number" min="1.01" step=".01"></label>
+              <label>平局欧赔<input id="drawOdds" type="number" min="1.01" step=".01"></label>
+              <label>客胜欧赔<input id="awayOdds" type="number" min="1.01" step=".01"></label>
+              <label>预期总进球<input id="goalRate" type="number" min=".5" max="6" step=".1"></label>
+            </div>
+            <div class="settings-actions"><button id="recalculate">应用参数并重新分析</button><button class="secondary" id="resetOdds">恢复模型参考值</button></div>
+          </div>
+        </section>
+      </div>
+
+      <aside id="slip" class="slip card">
+        <div class="slip-head"><div><span>组合计算器</span><h2>6串一</h2></div><b id="slipCounter">0 / 6</b></div>
+        <div class="slip-tip">复式结构 <b id="structureText">0:0:0:0:0:0</b> · 同场限一种玩法，可多选结果</div>
+        <div id="slipItems" class="slip-items"></div>
+        <div class="stake"><label>单注金额<input id="stake" type="number" min="1" step="1" value="2"></label><span>元 / 注</span></div>
+        <div class="returns">
+          <div><span>组合注数</span><strong id="ticketCount">0 注</strong></div>
+          <div><span>理论整组命中率</span><strong id="combinedProb">0.00%</strong></div>
+          <div><span>总投入</span><strong id="totalStake">¥ 0.00</strong></div>
+          <div><span>命中赔率区间</span><strong id="oddsRange">0.00 — 0.00</strong></div>
+          <div class="prize"><span>预计奖金区间</span><strong id="estimatedPrize">¥ 0.00 — ¥ 0.00</strong></div>
+          <div><span>最高潜在净收益</span><strong id="netPrize">¥ 0.00</strong></div>
+        </div>
+        <button id="smartPick" class="smart">智能生成 3:2:2:1:1:1 复式组合</button>
+        <button id="clearSlip" class="clear">清空组合</button>
+        <p>预计奖金按所填参考赔率计算，不代表实际可获得金额。</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer>紫球数据分析 · 概率模型仅用于研究与娱乐，请理性参与。</footer>
+  <script src="app.js"></script>
+</body>
+</html>
